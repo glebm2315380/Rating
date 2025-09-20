@@ -9,9 +9,12 @@ import SwiftUI
 
 @main
 struct RatingApp: App {
+	@State private var reportViewModel = ReportViewModel(amountOfStars: 3, showAlert: true)
     var body: some Scene {
         WindowGroup {
-            ContentView()
+			NavigationStack {
+				ReportView(viewModel: reportViewModel)
+			}
         }
     }
 }
